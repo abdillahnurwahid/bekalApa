@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BekalApa — Bingung bekal apa? Tinggal bilang bahan, waktu, budget.</title>
+<meta name="description" content="Chatbot AI yang kasih ide bekal realistis sesuai bahan, waktu, dan budget kamu. Coba langsung, gratis." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="bg-decor" aria-hidden="true"></div>
+
+<!-- ===================== TOPBAR (sticky, riwayat kiri / logo kanan) ===================== -->
+<header class="topbar" id="topbar">
+  <button type="button" id="history-toggle" class="icon-btn" aria-expanded="false" aria-controls="history-drawer">
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="10" cy="10.5" r="7.2" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M10 6.8V10.5L12.6 12.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4.2 4.2L3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <span>Riwayat</span>
+  </button>
+
+  <div class="brand">
+    <span class="brand-name">BekalApa</span>
+    <span class="brand-mark">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="16" width="38" height="26" rx="7" fill="var(--tosca)"/>
+        <path d="M5 16 L24 5 L43 16" stroke="var(--tosca-dark)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <line x1="24" y1="16" x2="24" y2="42" stroke="var(--cream)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="5" y1="29" x2="43" y2="29" stroke="var(--cream)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="14" cy="22.5" r="2.6" fill="var(--orange)"/>
+        <circle cx="34" cy="35.5" r="2.6" fill="var(--orange)"/>
+      </svg>
+    </span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== HERO (landing storytelling, tanpa form nempel) ===================== -->
+  <section class="hero-section">
+    <div class="hero-inner">
+      <span class="eyebrow">Chatbot ide bekal berbasis AI</span>
+      <h1 class="hero-title">Bingung bekal apa? <span class="accent">Tinggal bilang aja.</span></h1>
+      <p class="hero-subtitle">Sebutin bahan, waktu, sama budget kamu — BekalApa langsung kasih resep yang beneran bisa dieksekusi pagi ini, lengkap cara buatnya.</p>
+      <button type="button" id="hero-cta" class="btn-primary">
+        <span>Coba BekalApa sekarang</span>
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT / PORTFOLIO STORY ===================== -->
+  <section class="about-section" id="about-section">
+    <div class="about-inner">
+
+      <div class="about-block">
+        <span class="eyebrow eyebrow-alt">Kenapa BekalApa?</span>
+        <h2>Masalah bekal itu nyata, tiap pagi.</h2>
+        <p>Orang tua yang bekalin anak sekolah, atau anak kos & pekerja muda yang mau hemat, sering kehabisan ide pas pagi hari — padahal waktu masak terbatas dan budget harus dijaga.</p>
+        <p>BekalApa bantu kamu nemuin ide bekal yang realistis: cukup sebutin bahan yang ada, waktu yang tersedia, sama budget kamu, langsung dapet resep yang bisa dieksekusi saat itu juga.</p>
+      </div>
+
+      <div class="about-features">
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <h3>Ide instan dari AI</h3>
+          <p>Ditenagai Gemini API, kasih resep sesuai batasan kamu — bukan resep ideal yang gak realistis.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🍱</span>
+          <h3>Kartu bekal rapi</h3>
+          <p>Jawaban AI dirender jadi kartu resep yang enak dibaca, bukan teks markdown mentah.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🕘</span>
+          <h3>Riwayat tersimpan</h3>
+          <p>Resep yang pernah kamu dapat kesimpen otomatis di browser, tinggal buka lagi kapan aja.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📤</span>
+          <h3>Share ke teman</h3>
+          <p>Satu klik, kartu bekal jadi gambar yang siap dikirim ke grup WA atau story IG.</p>
+        </div>
+      </div>
+
+      <div class="about-stack">
+        <span class="stack-label">Dibangun dengan</span>
+        <div class="stack-badges">
+          <span class="stack-badge">Node.js</span>
+          <span class="stack-badge">Express</span>
+          <span class="stack-badge">Gemini API</span>
+          <span class="stack-badge">Vanilla JS</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="footer-col-brand">
+      <div class="footer-brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="16" width="38" height="26" rx="7" fill="var(--tosca)"/>
+            <path d="M5 16 L24 5 L43 16" stroke="var(--tosca-dark)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <line x1="24" y1="16" x2="24" y2="42" stroke="var(--cream)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="5" y1="29" x2="43" y2="29" stroke="var(--cream)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="14" cy="22.5" r="2.6" fill="var(--orange)"/>
+            <circle cx="34" cy="35.5" r="2.6" fill="var(--orange)"/>
+          </svg>
+        </span>
+        <span class="brand-name">BekalApa</span>
+      </div>
+      <p class="footer-tagline">Bingung bekal apa? Tinggal bilang bahan, waktu, budget.</p>
+    </div>
+
+    <div class="footer-col-right">
+      <nav class="footer-col-links">
+        <a href="#about-section">Tentang</a>
+        <a href="https://github.com/USERNAME/bekalapa" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-copy">© 2026 BekalApa · By Muhammad Abdiilah Nurwahid.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== CHAT LAUNCHER + TEASER ===================== -->
+<div id="chat-launcher-wrap">
+  <div id="teaser-bubble" class="teaser-bubble" hidden>
+    <button type="button" id="teaser-close" class="teaser-close" aria-label="Tutup pesan">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <p>Bingung bekal apa? Chat yuk 👋</p>
+  </div>
+
+  <button type="button" id="chat-launcher" class="chat-launcher" aria-label="Buka chat BekalApa" aria-expanded="false" aria-controls="chat-widget">
+    <span class="launcher-pulse" aria-hidden="true"></span>
+    <svg class="launcher-icon icon-chat" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12C20 16.42 16.42 20 12 20C10.58 20 9.25 19.63 8.1 18.98L4 20L5.13 16.4C4.42 15.18 4 13.65 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+    <svg class="launcher-icon icon-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" hidden>
+      <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+</div>
+
+<!-- ===================== CHAT WIDGET (panel mengambang) ===================== -->
+<div id="chat-widget" class="chat-widget" hidden aria-hidden="true">
+  <div class="chat-widget-head">
+    <div class="chat-widget-head-brand">
+      <span class="chat-widget-avatar">🍱</span>
+      <div>
+        <strong>BekalApa</strong>
+        <span class="chat-widget-status">Siap kasih ide bekal</span>
+      </div>
+    </div>
+    <button type="button" id="widget-close" class="icon-btn-plain icon-btn-on-tosca" aria-label="Tutup chat">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="chat-widget-body">
+
+    <!-- Step 1: form 3-input -->
+    <div id="widget-setup" class="widget-setup">
+      <p class="setup-card-eyebrow">Isi 3 hal ini, langsung dapet ide ⬇</p>
+
+      <form id="setup-form" class="setup-form" novalidate>
+        <div class="field">
+          <label for="bahan">Bahan yang ada</label>
+          <input type="text" id="bahan" name="bahan" placeholder="misal: telur, nasi, sosis, wortel" autocomplete="off" />
+          <span class="field-error" id="error-bahan">Sebutin dulu bahan yang kamu punya ya.</span>
+        </div>
+
+        <div class="field">
+          <label for="waktu">Waktu yang tersedia</label>
+          <input type="text" id="waktu" name="waktu" placeholder="misal: 15 menit" autocomplete="off" />
+          <span class="field-error" id="error-waktu">Berapa lama waktu masak kamu?</span>
+        </div>
+
+        <div class="field">
+          <label for="budget">Budget</label>
+          <input type="text" id="budget" name="budget" placeholder="misal: Rp10.000" autocomplete="off" />
+          <span class="field-error" id="error-budget">Budget kamu berapa nih?</span>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block">
+          <span>Cariin ide bekal</span>
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Step 2: chat feed (muncul setelah form disubmit) -->
+    <div id="widget-chat" class="widget-chat" hidden>
+      <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+      <form id="chat-form" class="chat-input-bar" novalidate>
+        <input type="text" id="chat-input" name="chat-input" placeholder="Lanjut ngobrol, misal: 'ganti sosis jadi ayam suwir'" autocomplete="off" />
+        <button type="submit" class="btn-send" aria-label="Kirim pesan">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.5 2.5L9.5 10.5M17.5 2.5L12 17.5L9.5 10.5M17.5 2.5L2.5 8L9.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== HISTORY DRAWER ===================== -->
+<div id="history-overlay" class="history-overlay" hidden></div>
+<aside id="history-drawer" class="history-drawer" hidden aria-label="Riwayat resep bekal">
+  <div class="history-drawer-head">
+    <h2>Riwayat Resep</h2>
+    <button type="button" id="history-close" class="icon-btn-plain" aria-label="Tutup riwayat">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="history-drawer-body" id="history-list"></div>
+  <div class="history-drawer-foot">
+    <button type="button" id="history-clear" class="btn-text-danger">Hapus semua riwayat</button>
+  </div>
+</aside>
+
+<!-- Template kartu bekal (di-clone lewat JS) -->
+<template id="bekal-card-template">
+  <article class="bekal-box">
+    <div class="bekal-box-topbar" aria-hidden="true"></div>
+    <div class="bekal-box-content">
+      <header class="bekal-box-head">
+        <div class="bekal-head-top">
+          <h3 class="bekal-title"></h3>
+          <button type="button" class="share-btn" aria-label="Share kartu bekal ini">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14.5 6.5C15.6 6.5 16.5 5.6 16.5 4.5C16.5 3.4 15.6 2.5 14.5 2.5C13.4 2.5 12.5 3.4 12.5 4.5C12.5 4.68 12.53 4.85 12.57 5.02L7.42 7.98C7.03 7.58 6.49 7.33 5.9 7.33C4.68 7.33 3.7 8.31 3.7 9.53C3.7 10.75 4.68 11.73 5.9 11.73C6.49 11.73 7.03 11.48 7.42 11.08L12.57 14.04C12.53 14.21 12.5 14.38 12.5 14.56C12.5 15.67 13.4 16.56 14.5 16.56C15.6 16.56 16.5 15.67 16.5 14.56C16.5 13.45 15.6 12.56 14.5 12.56C13.91 12.56 13.37 12.81 12.98 13.21L7.83 10.25C7.87 10.08 7.9 9.91 7.9 9.73" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="bekal-badges">
+          <span class="badge badge-time">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8V8L10.2 9.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span class="badge-time-text"></span>
+          </span>
+          <span class="badge badge-budget">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="4" width="13" height="8.5" rx="1.6" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8.25" r="1.6" stroke="currentColor" stroke-width="1.4"/></svg>
+            <span class="badge-budget-text"></span>
+          </span>
+        </div>
+      </header>
+
+      <div class="bekal-box-body">
+        <section class="bekal-compartment bekal-bahan">
+          <h4>Bahan</h4>
+          <ul class="bahan-list"></ul>
+        </section>
+
+        <section class="bekal-compartment bekal-cara">
+          <h4>Cara buat</h4>
+          <ol class="cara-list"></ol>
+        </section>
+      </div>
+
+      <aside class="bekal-tips" hidden>
+        <span class="tips-icon">💡</span>
+        <p class="tips-text"></p>
+      </aside>
+
+      <div class="bekal-reactions">
+        <button type="button" class="reaction-btn" data-reaction="up" aria-label="Suka resep ini">
+          <span class="reaction-emoji">👍</span>
+        </button>
+        <button type="button" class="reaction-btn" data-reaction="down" aria-label="Kurang suka resep ini">
+          <span class="reaction-emoji">👎</span>
+        </button>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
